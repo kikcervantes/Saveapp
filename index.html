@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SAVE — Comida que merece una segunda oportunidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --forest:#0b4d27;
+  --jade:#16633a;
+  --emerald:#1d8a52;
+  --mint:#3ecf6e;
+  --foam:#b8f5d0;
+  --cream:#faf7f2;
+  --parchment:#f3ede2;
+  --ink:#0e1a10;
+  --ink60:rgba(14,26,16,.6);
+  --white:#ffffff;
+  --fn:'Fraunces',Georgia,serif;
+  --fb:'Instrument Sans',sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+body{font-family:var(--fb);background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--mint);border-radius:2px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:0 56px;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(250,247,242,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(30,100,58,.07);
+  animation:navIn .8s var(--ease) both
+}
+@keyframes navIn{from{transform:translateY(-68px)}to{transform:translateY(0)}}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.nav-logo-text{font-family:var(--fn);font-size:1.6rem;font-weight:900;color:var(--forest);letter-spacing:-.04em;line-height:1}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{text-decoration:none;font-size:.84rem;font-weight:600;color:var(--ink60);letter-spacing:.01em;transition:color .2s}
+.nav-links a:hover{color:var(--jade)}
+.nav-btn{
+  background:var(--forest);color:var(--white);border:none;
+  padding:10px 28px;border-radius:100px;
+  font:700 .84rem/1 var(--fb);letter-spacing:.03em;
+  cursor:pointer;transition:background .22s,transform .18s
+}
+.nav-btn:hover{background:var(--jade);transform:translateY(-1px)}
+
+/* ── LANG TOGGLE ── */
+.nav-right{display:flex;align-items:center;gap:14px}
+.lang-toggle{
+  display:flex;gap:2px;background:rgba(11,77,39,.08);
+  border-radius:100px;padding:3px;border:1px solid rgba(11,77,39,.1)
+}
+.lang-btn{
+  padding:5px 13px;border-radius:100px;border:none;
+  font:700 .76rem/1 var(--fb);letter-spacing:.06em;cursor:pointer;
+  background:transparent;color:var(--ink60);transition:all .22s
+}
+.lang-btn.active{background:var(--forest);color:white}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding:130px 56px 80px;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:32px;
+  position:relative;overflow:hidden
+}
+.hero-ambient{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 58% 70% at 68% 42%,rgba(62,207,110,.11) 0%,transparent 65%),
+    radial-gradient(ellipse 38% 45% at 8% 78%,rgba(29,138,82,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 30% 30% at 92% 8%,rgba(184,245,208,.15) 0%,transparent 55%)
+}
+/* subtle organic texture */
+.hero-texture{
+  position:absolute;inset:0;z-index:0;opacity:.018;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E")
+}
+
+.hero-left{position:relative;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--foam);color:var(--forest);
+  padding:7px 18px;border-radius:100px;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:32px;
+  animation:up .9s .15s var(--ease) both
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.6)}}
+
+.hero-h1{
+  font-family:var(--fn);
+  font-size:clamp(3.2rem,5.6vw,5.6rem);
+  font-weight:900;line-height:.94;letter-spacing:-.04em;
+  color:var(--ink);margin-bottom:28px;
+  animation:up .9s .28s var(--ease) both
+}
+.hero-h1 em{color:var(--emerald);font-style:italic}
+.hero-h1 .indent{display:block;padding-left:3.5rem}
+
+.hero-p{
+  font-size:1.05rem;line-height:1.75;color:var(--ink60);
+  max-width:450px;margin-bottom:50px;font-weight:400;
+  animation:up .9s .42s var(--ease) both
+}
+.hero-cta-group{animation:up .9s .56s var(--ease) both}
+.cta-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#87a88f;margin-bottom:14px}
+.store-pair{display:flex;gap:12px}
+.store-link{
+  display:flex;align-items:center;gap:12px;
+  background:var(--ink);color:var(--white);
+  padding:14px 22px;border-radius:18px;text-decoration:none;
+  min-width:170px;transition:all .26s var(--ease);
+  border:1.5px solid transparent;position:relative;overflow:hidden
+}
+.store-link::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.06),transparent);opacity:0;transition:opacity .2s}
+.store-link:hover{background:var(--forest);transform:translateY(-3px);box-shadow:0 16px 40px rgba(11,77,39,.22)}
+.store-link:hover::after{opacity:1}
+.store-link svg{width:21px;height:21px;flex-shrink:0}
+.stxt small{font-size:.63rem;opacity:.55;display:block;line-height:1.1;font-weight:400}
+.stxt strong{font-size:.92rem;font-weight:700;line-height:1.3}
+.coming-tag{
+  display:inline-block;margin-top:5px;
+  background:rgba(62,207,110,.2);color:var(--mint);
+  font-size:.56rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:2px 7px;border-radius:100px
+}
+
+/* ── HERO RIGHT ── */
+.hero-right{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;animation:up .9s .22s var(--ease) both}
+.phone-scene{position:relative;width:420px;height:540px}
+
+/* glow blobs */
+.gblob{position:absolute;border-radius:50%;filter:blur(55px);pointer-events:none}
+.gb1{width:220px;height:220px;background:rgba(62,207,110,.16);top:-10px;right:20px}
+.gb2{width:170px;height:170px;background:rgba(29,138,82,.1);bottom:20px;left:0}
+
+/* phone */
+.phone{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:240px;height:480px;
+  background:#0d1710;border-radius:42px;
+  border:6px solid #162016;
+  box-shadow:
+    0 48px 96px rgba(11,77,39,.28),
+    0 0 0 1px rgba(62,207,110,.06),
+    inset 0 0 0 1px rgba(255,255,255,.04);
+  overflow:hidden;
+  animation:phoneFloat 7s ease-in-out infinite
+}
+@keyframes phoneFloat{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(.4deg)}50%{transform:translate(-50%,-50%) translateY(-14px) rotate(-.4deg)}}
+.p-screen{width:100%;height:100%;background:linear-gradient(170deg,#1d8a52 0%,#0b3a1e 100%);display:flex;flex-direction:column;align-items:center;padding:36px 14px 16px;position:relative;overflow:hidden}
+.p-notch{width:72px;height:20px;background:#0d1710;border-radius:0 0 12px 12px;position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:5}
+/* inner glow on screen */
+.p-screen::before{content:'';position:absolute;top:-40px;left:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(62,207,110,.12),transparent 70%);pointer-events:none}
+
+.p-wordmark{font-family:var(--fn);font-size:1.35rem;font-weight:900;color:white;letter-spacing:-.04em;margin-bottom:1px}
+.p-sub{font-size:.56rem;color:rgba(255,255,255,.45);margin-bottom:18px;letter-spacing:.05em}
+
+/* phone cards */
+.p-card{
+  width:100%;background:rgba(255,255,255,.97);
+  border-radius:14px;padding:10px 11px;margin-bottom:8px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 2px 12px rgba(0,0,0,.12)
+}
+.p-thumb{
+  width:40px;height:40px;border-radius:9px;flex-shrink:0;
+  overflow:hidden;display:flex;align-items:center;justify-content:center
+}
+.p-info{flex:1;min-width:0}
+.p-name{font-size:.61rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-meta{font-size:.53rem;color:#999;margin-top:1px}
+.p-save-tag{font-size:.48rem;font-weight:700;background:#e8fdf0;color:#0b4d27;padding:2px 6px;border-radius:100px;display:inline-block;margin-top:3px}
+.p-price strong{font-size:.64rem;font-weight:700;color:var(--jade);display:block;text-align:right}
+.p-price s{font-size:.52rem;color:#ccc}
+
+/* floating widgets */
+.fw{
+  position:absolute;background:white;
+  border-radius:20px;
+  box-shadow:0 16px 48px rgba(11,77,39,.14),0 0 0 1px rgba(62,207,110,.08);
+  display:flex;align-items:center;gap:11px;
+  padding:13px 17px;
+  animation:phoneFloat 5s ease-in-out infinite
+}
+.fw1{top:30px;right:-44px;animation-delay:-1s}
+.fw2{bottom:80px;left:-52px;animation-delay:-2.8s}
+.fw3{top:218px;right:-48px;padding:10px 14px;animation-delay:-.5s}
+.fw-icon{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.05rem
+}
+.fw-t strong{font-size:.73rem;font-weight:700;color:var(--ink);display:block}
+.fw-t span{font-size:.62rem;color:#8a9a8e}
+
+/* ── SHARED SECTION ── */
+section{padding:100px 56px}
+.sect-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald);margin-bottom:14px}
+.sect-title{font-family:var(--fn);font-size:clamp(2.4rem,4.2vw,3.8rem);font-weight:900;line-height:.98;letter-spacing:-.04em;color:var(--ink);margin-bottom:20px}
+.sect-body{font-size:1rem;line-height:1.75;color:var(--ink60);max-width:540px}
+
+/* ── HOW IT WORKS ── */
+.how{background:var(--white)}
+.how-inner{max-width:1120px;margin:0 auto}
+.how-head{text-align:center;margin-bottom:72px}
+.how-head .sect-body{margin:0 auto}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{
+  padding:44px 36px;border-radius:28px;
+  cursor:default;transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  position:relative;overflow:hidden
+}
+.step:hover{transform:translateY(-7px)}
+.step-1{background:linear-gradient(148deg,var(--forest),var(--jade));color:white}
+.step-1:hover{box-shadow:0 28px 64px rgba(11,77,39,.22)}
+.step-2{background:var(--parchment);color:var(--ink)}
+.step-2:hover{box-shadow:0 28px 64px rgba(11,77,39,.1)}
+.step-3{background:var(--ink);color:white}
+.step-3:hover{box-shadow:0 28px 64px rgba(11,77,39,.2)}
+
+.step-n{
+  font-family:var(--fn);font-size:5.5rem;font-weight:900;
+  line-height:1;letter-spacing:-.06em;opacity:.13;
+  margin-bottom:16px;display:block
+}
+/* step visual area */
+.step-vis{height:160px;display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+.step h3{font-family:var(--fn);font-size:1.45rem;font-weight:700;margin-bottom:12px;line-height:1.1;letter-spacing:-.02em}
+.step p{font-size:.88rem;line-height:1.72;opacity:.68}
+
+/* ── IMPACT ── */
+.impact{background:var(--ink);position:relative;overflow:hidden}
+.impact-ambient{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 50% 70% at 80% 25%,rgba(62,207,110,.055) 0%,transparent 62%),
+             radial-gradient(ellipse 35% 45% at 5% 80%,rgba(29,138,82,.045) 0%,transparent 55%)
+}
+.impact-inner{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.impact-top{margin-bottom:64px}
+.impact-top .sect-label{color:var(--mint)}
+.impact-top .sect-title{color:white}
+.impact-top .sect-body{color:rgba(255,255,255,.45)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stat{
+  border:1px solid rgba(255,255,255,.07);border-radius:24px;
+  padding:40px 32px;background:rgba(255,255,255,.025);
+  position:relative;overflow:hidden;
+  transition:border-color .3s,background .3s;cursor:default
+}
+.stat::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(62,207,110,.5),transparent);opacity:0;transition:opacity .3s}
+.stat:hover{border-color:rgba(62,207,110,.2);background:rgba(62,207,110,.03)}
+.stat:hover::before{opacity:1}
+.stat-vis{margin-bottom:22px}
+.stat-n{font-family:var(--fn);font-size:4rem;font-weight:900;letter-spacing:-.05em;color:var(--mint);line-height:1;margin-bottom:12px}
+.stat-txt{font-size:.88rem;line-height:1.65;color:rgba(255,255,255,.5)}
+
+/* ── WAITLIST ── */
+.waitlist{
+  background:var(--parchment);
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center
+}
+.waitlist .sect-title{max-width:620px}
+.waitlist .sect-body{margin:0 auto 52px}
+.wform{display:flex;gap:11px;max-width:460px;width:100%;margin-bottom:16px}
+.wemail{
+  flex:1;padding:16px 22px;
+  border:1.5px solid rgba(29,138,82,.18);border-radius:14px;
+  background:white;font:400 .95rem var(--fb);
+  outline:none;color:var(--ink);transition:border-color .2s
+}
+.wemail:focus{border-color:var(--emerald)}
+.wemail::placeholder{color:#b5c4b8}
+.wsubmit{
+  background:var(--jade);color:white;border:none;
+  padding:16px 28px;border-radius:14px;
+  font:700 .95rem var(--fb);white-space:nowrap;cursor:pointer;
+  transition:background .2s,transform .15s
+}
+.wsubmit:hover{background:var(--forest);transform:translateY(-1px)}
+.wnote{font-size:.76rem;color:#97a89a;font-weight:500}
+
+/* ── DOWNLOAD ── */
+.download{background:var(--cream);text-align:center}
+.download-inner{max-width:640px;margin:0 auto}
+.download-inner .sect-title{margin-bottom:14px}
+.download-inner .sect-body{margin:0 auto 50px}
+.dl-pair{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.dl-btn{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--ink);color:white;
+  padding:17px 28px;border-radius:20px;text-decoration:none;
+  min-width:200px;transition:all .26s var(--ease);
+  position:relative;overflow:hidden
+}
+.dl-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.07),transparent);pointer-events:none}
+.dl-btn:hover{background:var(--forest);transform:translateY(-4px);box-shadow:0 18px 44px rgba(11,77,39,.22)}
+.dl-btn svg{width:26px;height:26px;flex-shrink:0}
+.dl-txt small{font-size:.68rem;opacity:.55;display:block;line-height:1.2}
+.dl-txt strong{font-size:1.05rem;font-weight:700}
+.dl-txt .coming-tag{margin-top:6px}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(255,255,255,.4);padding:64px 56px 40px}
+.footer-grid{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:52px}
+.f-brand{max-width:270px}
+.f-brand-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.f-brand-name{font-family:var(--fn);font-size:1.45rem;font-weight:900;color:white;letter-spacing:-.04em}
+.f-brand p{font-size:.83rem;line-height:1.7}
+.f-col h5{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-bottom:16px}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.f-col a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.86rem;transition:color .2s}
+.f-col a:hover{color:var(--mint)}
+.f-bottom{max-width:1120px;margin:48px auto 0;border-top:1px solid rgba(255,255,255,.07);padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:.75rem;flex-wrap:wrap;gap:12px}
+.f-bottom a{color:rgba(255,255,255,.3);text-decoration:none}
+
+/* ── ANIMATIONS ── */
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.18s}
+.reveal.d3{transition-delay:.28s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:100px 20px 60px;gap:56px}
+  .hero-right{order:-1}
+  .phone-scene{width:300px;height:360px}
+  .phone{width:190px;height:380px}
+  .fw1,.fw2,.fw3{display:none}
+  section{padding:72px 20px}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .wform{flex-direction:column}
+  footer{padding:48px 20px 32px}
+  .footer-grid{flex-direction:column;gap:40px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="38" height="38">
+      <defs>
+        <linearGradient id="ng1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1d8a52"/><stop offset="100%" stop-color="#0b4d27"/></linearGradient>
+        <linearGradient id="ng2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3ecf6e"/><stop offset="100%" stop-color="#16a34a"/></linearGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#ng1)"/>
+      <path d="M148 148C148 120,168 108,200 108C238 108,258 124,258 152C258 172,246 186,222 194L180 206C152 214,140 230,140 252C140 280,162 294,200 294C238 294,260 278,260 254" fill="none" stroke="white" stroke-width="38" stroke-linecap="round"/>
+      <g transform="translate(200,94)"><path d="M0 0C-22-28,-8-52,0-58C8-52,22-28,0 0Z" fill="url(#ng2)" transform="rotate(-15)"/><line x1="0" y1="0" x2="0" y2="10" stroke="#3ecf6e" stroke-width="3" stroke-linecap="round"/></g>
+    </svg>
+    <span class="nav-logo-text">SAVE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how" data-es="Cómo funciona" data-en="How it works">Cómo funciona</a></li>
+    <li><a href="#impact" data-es="Impacto" data-en="Impact">Impacto</a></li>
+    <li><a href="#download" data-es="Descargar" data-en="Download">Descargar</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="nav-btn" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})" data-es="Unirse a la lista" data-en="Join the list">Unirse a la lista</button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="top">
+  <div class="hero-ambient"></div>
+  <div class="hero-texture"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge"><span class="live-dot"></span><span data-es="Próximamente en México" data-en="Coming soon to Mexico">Próximamente en México</span></div>
+    <h1 class="hero-h1">
+      <span data-es="Salva comida," data-en="Save food,">Salva comida,</span>
+      <span class="indent"><em data-es="ahorra" data-en="save">ahorra</em> <span data-es="dinero." data-en="money.">dinero.</span></span>
+    </h1>
+    <p class="hero-p" data-es="Conectamos restaurantes, panaderías y mercados con personas que quieren comer bien y pagar menos. Ves exactamente qué hay disponible, reservas al instante y recoges antes de que se desperdicie." data-en="We connect restaurants, bakeries, and markets with people who want to eat well and pay less. See exactly what's available, reserve instantly, and pick up before it goes to waste.">Conectamos restaurantes, panaderías y mercados con personas que quieren comer bien y pagar menos. Ves exactamente qué hay disponible, reservas al instante y recoges antes de que se desperdicie.</p>
+    <div class="hero-cta-group">
+      <p class="cta-label" data-es="Descarga próximamente en" data-en="Downloading soon on">Descarga próximamente en</p>
+      <div class="store-pair">
+        <a href="#download" class="store-link">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.2 1.28-2.18 3.81.03 3.02 2.65 4.03 2.68 4.04l-.05.17zm-3.23-17.2c.73-.89 1.94-1.56 2.94-1.6.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.01z"/></svg>
+          <div class="stxt"><small data-es="Descarga en" data-en="Download on">Descarga en</small><strong>App Store</strong><span class="coming-tag" data-es="Próximamente" data-en="Coming soon">Próximamente</span></div>
+        </a>
+        <a href="#download" class="store-link">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76c.32.18.68.23 1.05.14l12.76-7.37-2.82-2.82-10.99 10zM.5 1.27C.19 1.62 0 2.14 0 2.82v18.36c0 .68.19 1.2.5 1.55l.08.08 10.28-10.28v-.24L.58 1.19l-.08.08zM19.44 10.27l-2.89-1.67-3.16 3.16 3.16 3.16 2.9-1.68c.83-.48.83-1.25-.01-1.97zM4.23.1L16.99 7.47l-2.82 2.82-10-10.02L4.23.1z"/></svg>
+          <div class="stxt"><small data-es="Disponible en" data-en="Get it on">Disponible en</small><strong>Google Play</strong><span class="coming-tag" data-es="Próximamente" data-en="Coming soon">Próximamente</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE SCENE -->
+  <div class="hero-right">
+    <div class="phone-scene">
+      <div class="gblob gb1"></div>
+      <div class="gblob gb2"></div>
+
+      <div class="phone">
+        <div class="p-screen">
+          <div class="p-notch"></div>
+
+          <!-- Logo in phone -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="48" height="48" style="margin-bottom:7px">
+            <defs>
+              <linearGradient id="ps1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1d8a52"/><stop offset="100%" stop-color="#0b4d27"/></linearGradient>
+              <linearGradient id="ps2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3ecf6e"/><stop offset="100%" stop-color="#16a34a"/></linearGradient>
+            </defs>
+            <circle cx="200" cy="200" r="190" fill="url(#ps1)"/>
+            <path d="M148 148C148 120,168 108,200 108C238 108,258 124,258 152C258 172,246 186,222 194L180 206C152 214,140 230,140 252C140 280,162 294,200 294C238 294,260 278,260 254" fill="none" stroke="white" stroke-width="38" stroke-linecap="round"/>
+            <g transform="translate(200,94)"><path d="M0 0C-22-28,-8-52,0-58C8-52,22-28,0 0Z" fill="url(#ps2)" transform="rotate(-15)"/><line x1="0" y1="0" x2="0" y2="10" stroke="#3ecf6e" stroke-width="3" stroke-linecap="round"/></g>
+          </svg>
+
+          <div class="p-wordmark">SAVE</div>
+          <div class="p-sub" data-es="DESCUBRE · RESERVA · RECOGE" data-en="DISCOVER · RESERVE · PICK UP">DESCUBRE · RESERVA · RECOGE</div>
+
+          <!-- Card 1 – Panadería -->
+          <div class="p-card">
+            <div class="p-thumb" style="background:#fef6e4">
+              <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+                <!-- bread loaf -->
+                <ellipse cx="20" cy="26" rx="13" ry="7" fill="#d97706"/>
+                <path d="M7 26 Q7 14 20 12 Q33 14 33 26Z" fill="#f59e0b"/>
+                <path d="M12 16 Q20 10 28 16" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+                <ellipse cx="20" cy="13" rx="6" ry="3" fill="#fbbf24"/>
+                <!-- scoring lines -->
+                <line x1="14" y1="21" x2="14" y2="26" stroke="rgba(180,90,0,.3)" stroke-width="1"/>
+                <line x1="20" y1="19" x2="20" y2="26" stroke="rgba(180,90,0,.3)" stroke-width="1"/>
+                <line x1="26" y1="21" x2="26" y2="26" stroke="rgba(180,90,0,.3)" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="p-info">
+              <div class="p-name">Panadería San Ángel</div>
+              <div class="p-meta" data-es="Pan artesanal · 0.4 km" data-en="Artisan bread · 0.4 km">Pan artesanal · 0.4 km</div>
+              <div class="p-save-tag" data-es="Ahorra 62%" data-en="Save 62%">Ahorra 62%</div>
+            </div>
+            <div class="p-price"><strong>$48</strong><s>$128</s></div>
+          </div>
+
+          <!-- Card 2 – Tacos -->
+          <div class="p-card">
+            <div class="p-thumb" style="background:#fff7ed">
+              <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+                <!-- taco shell -->
+                <path d="M6 28 Q20 10 34 28Z" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"/>
+                <path d="M6 28 Q20 12 34 28" fill="none" stroke="#d97706" stroke-width="1.5"/>
+                <!-- filling -->
+                <ellipse cx="20" cy="24" rx="8" ry="3" fill="#dc2626" opacity=".7"/>
+                <ellipse cx="17" cy="22" rx="4" ry="2" fill="#16a34a" opacity=".8"/>
+                <ellipse cx="23" cy="22" rx="4" ry="2" fill="#16a34a" opacity=".6"/>
+                <circle cx="15" cy="23" r="1.5" fill="#dc2626" opacity=".9"/>
+                <circle cx="25" cy="23" r="1.5" fill="#dc2626" opacity=".9"/>
+              </svg>
+            </div>
+            <div class="p-info">
+              <div class="p-name">El Rincón Tacos</div>
+              <div class="p-meta" data-es="Tacos · Quesadillas · 0.7 km" data-en="Tacos · Quesadillas · 0.7 km">Tacos · Quesadillas · 0.7 km</div>
+              <div class="p-save-tag" data-es="Ahorra 58%" data-en="Save 58%">Ahorra 58%</div>
+            </div>
+            <div class="p-price"><strong>$65</strong><s>$155</s></div>
+          </div>
+
+          <!-- Card 3 – Sushi -->
+          <div class="p-card">
+            <div class="p-thumb" style="background:#f0fdf4">
+              <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+                <!-- sushi roll cross-section -->
+                <circle cx="20" cy="20" r="13" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+                <circle cx="20" cy="20" r="10" fill="#1d8a52" opacity=".15"/>
+                <!-- nori ring -->
+                <circle cx="20" cy="20" r="13" fill="none" stroke="#1a2e1a" stroke-width="3"/>
+                <!-- rice -->
+                <circle cx="20" cy="20" r="10" fill="white"/>
+                <!-- salmon fill -->
+                <circle cx="20" cy="20" r="5" fill="#fb923c" opacity=".85"/>
+                <circle cx="20" cy="20" r="2.5" fill="#fed7aa"/>
+              </svg>
+            </div>
+            <div class="p-info">
+              <div class="p-name">Sushi Hanabi CDMX</div>
+              <div class="p-meta" data-es="Rolls · Nigiri · 1.1 km" data-en="Rolls · Nigiri · 1.1 km">Rolls · Nigiri · 1.1 km</div>
+              <div class="p-save-tag" data-es="Ahorra 55%" data-en="Save 55%">Ahorra 55%</div>
+            </div>
+            <div class="p-price"><strong>$90</strong><s>$200</s></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Floating widget 1 -->
+      <div class="fw fw1">
+        <div class="fw-icon" style="background:#e8fdf0">
+          <!-- leaf icon SVG, crisp geometric -->
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 18 C10 18 3 13 3 7 C3 3.5 6 1 10 1 C14 1 17 3.5 17 7 C17 13 10 18 10 18Z" fill="#16a34a" opacity=".9"/>
+            <path d="M10 18 L10 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M10 10 L7 7" stroke="white" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+            <path d="M10 13 L13 10" stroke="white" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="fw-t"><strong data-es="14.2 kg CO₂ salvados" data-en="14.2 kg CO₂ saved">14.2 kg CO₂ salvados</strong><span data-es="esta semana · CDMX" data-en="this week · CDMX">esta semana · CDMX</span></div>
+      </div>
+
+      <!-- Floating widget 2 -->
+      <div class="fw fw2">
+        <div class="fw-icon" style="background:#fffbeb">
+          <!-- savings icon -->
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2 L12.5 7 L18 7.8 L14 11.7 L15 17 L10 14.3 L5 17 L6 11.7 L2 7.8 L7.5 7Z" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <div class="fw-t"><strong data-es="Hasta 70% de descuento" data-en="Up to 70% off">Hasta 70% de descuento</strong><span data-es="en cada pedido" data-en="on every order">en cada pedido</span></div>
+      </div>
+
+      <!-- Floating widget 3 — compact -->
+      <div class="fw fw3">
+        <div class="fw-t">
+          <strong style="font-size:.68rem;display:flex;align-items:center;gap:6px">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="7" fill="#3ecf6e"/><polyline points="4,7 6,9 10,5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <span data-es="Reserva en 30 segundos" data-en="Reserve in 30 seconds">Reserva en 30 segundos</span>
+          </strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="how-head reveal">
+      <div class="sect-label" data-es="Así funciona" data-en="How it works">Así funciona</div>
+      <h2 class="sect-title" data-es="Tres pasos para rescatar comida" data-en="Three steps to rescue food">Tres pasos para rescatar comida</h2>
+      <p class="sect-body" data-es="Sin bolsas sorpresa. Sin confusión. Solo comida buena que de otro modo se tiraría." data-en="No surprise bags. No confusion. Just good food that would otherwise go to waste.">Sin bolsas sorpresa. Sin confusión. Solo comida buena que de otro modo se tiraría.</p>
+    </div>
+
+    <div class="steps">
+
+      <!-- Step 1 -->
+      <div class="step step-1 reveal d1">
+        <span class="step-n">01</span>
+        <div class="step-vis">
+          <svg viewBox="0 0 220 160" width="220" height="160" fill="none">
+            <!-- map background -->
+            <rect x="8" y="8" width="204" height="144" rx="18" fill="rgba(255,255,255,.07)"/>
+            <!-- streets -->
+            <line x1="8" y1="55" x2="212" y2="55" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+            <line x1="8" y1="96" x2="212" y2="96" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+            <line x1="65" y1="8" x2="65" y2="152" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+            <line x1="122" y1="8" x2="122" y2="152" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+            <line x1="176" y1="8" x2="176" y2="152" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+            <!-- blocks -->
+            <rect x="18" y="16" width="36" height="30" rx="6" fill="rgba(255,255,255,.12)"/>
+            <rect x="75" y="62" width="38" height="22" rx="6" fill="rgba(255,255,255,.1)"/>
+            <rect x="131" y="16" width="30" height="32" rx="6" fill="rgba(255,255,255,.12)"/>
+            <rect x="18" y="102" width="28" height="24" rx="5" fill="rgba(255,255,255,.1)"/>
+            <rect x="181" y="100" width="22" height="30" rx="5" fill="rgba(255,255,255,.11)"/>
+            <rect x="131" y="102" width="34" height="18" rx="5" fill="rgba(255,255,255,.08)"/>
+            <!-- radius circle -->
+            <circle cx="110" cy="80" r="56" stroke="#3ecf6e" stroke-width="1.5" stroke-dasharray="6 4" opacity=".5"/>
+            <!-- store pins — clean geometric -->
+            <g transform="translate(82,46)">
+              <circle r="10" fill="#3ecf6e"/>
+              <circle r="4.5" fill="white"/>
+              <path d="M0 10 L-4 22 L4 22Z" fill="#3ecf6e"/>
+            </g>
+            <g transform="translate(130,72)">
+              <circle r="9" fill="#3ecf6e" opacity=".85"/>
+              <circle r="4" fill="white"/>
+              <path d="M0 9 L-3.5 20 L3.5 20Z" fill="#3ecf6e" opacity=".85"/>
+            </g>
+            <g transform="translate(95,108)">
+              <circle r="8" fill="#3ecf6e" opacity=".65"/>
+              <circle r="3.5" fill="white"/>
+              <path d="M0 8 L-3 18 L3 18Z" fill="#3ecf6e" opacity=".65"/>
+            </g>
+            <!-- user location -->
+            <circle cx="110" cy="80" r="8" fill="white"/>
+            <circle cx="110" cy="80" r="4" fill="#0b4d27"/>
+            <circle cx="110" cy="80" r="14" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 data-es="Descubre qué hay cerca" data-en="Discover what's nearby">Descubre qué hay cerca</h3>
+        <p data-es="Explora negocios con excedente de comida a tu alrededor. Ves exactamente los productos disponibles — nada de bolsas sorpresa." data-en="Browse businesses with surplus food near you. See exactly what's available — no surprise bags, ever.">Explora negocios con excedente de comida a tu alrededor. Ves exactamente los productos disponibles — nada de bolsas sorpresa.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step step-2 reveal d2">
+        <span class="step-n">02</span>
+        <div class="step-vis">
+          <svg viewBox="0 0 220 160" width="220" height="160" fill="none">
+            <!-- phone frame -->
+            <rect x="68" y="4" width="84" height="152" rx="17" fill="#0d1a0e" stroke="#1e2e1e" stroke-width="2"/>
+            <rect x="73" y="14" width="74" height="132" rx="11" fill="#f7f3ec"/>
+            <!-- list items -->
+            <rect x="78" y="20" width="64" height="24" rx="8" fill="white" stroke="#e8e8e8" stroke-width="1"/>
+            <rect x="83" y="26" width="14" height="12" rx="3" fill="#fef6e4"/>
+            <!-- bread in thumb -->
+            <ellipse cx="90" cy="33" rx="5" ry="3" fill="#f59e0b" opacity=".8"/>
+            <path d="M86 31 Q90 27 94 31" fill="#fbbf24" opacity=".6"/>
+            <rect x="101" y="27" width="22" height="3.5" rx="1.5" fill="#d1d5db"/>
+            <rect x="101" y="33" width="15" height="3" rx="1.5" fill="#e5e7eb"/>
+            <text x="132" y="36" font-size="7.5" fill="#16a34a" font-weight="bold" font-family="sans-serif">$48</text>
+
+            <rect x="78" y="48" width="64" height="24" rx="8" fill="white" stroke="#e8e8e8" stroke-width="1"/>
+            <rect x="83" y="54" width="14" height="12" rx="3" fill="#fff7ed"/>
+            <ellipse cx="90" cy="60" rx="5" ry="4" fill="#fbbf24" opacity=".7"/>
+            <rect x="101" y="55" width="18" height="3.5" rx="1.5" fill="#d1d5db"/>
+            <rect x="101" y="61" width="13" height="3" rx="1.5" fill="#e5e7eb"/>
+            <text x="132" y="64" font-size="7.5" fill="#16a34a" font-weight="bold" font-family="sans-serif">$65</text>
+
+            <!-- total bar -->
+            <rect x="75" y="85" width="70" height="30" rx="10" fill="#e8fdf0"/>
+            <text x="80" y="96" font-size="7" fill="#0b4d27" font-family="sans-serif" font-weight="500">Total ahorrado</text>
+            <text x="80" y="109" font-size="10" fill="#0b4d27" font-weight="bold" font-family="sans-serif">$113 · −60%</text>
+
+            <!-- pay button -->
+            <rect x="76" y="122" width="68" height="17" rx="8.5" fill="#1d8a52"/>
+            <text x="110" y="134" text-anchor="middle" font-size="7.5" fill="white" font-family="sans-serif" font-weight="700">Pagar ahora</text>
+
+            <!-- check badge floating -->
+            <circle cx="170" cy="64" r="22" fill="#1d8a52" stroke="white" stroke-width="2.5"/>
+            <polyline points="160,64 166.5,71 180,55" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- payment methods strip -->
+            <rect x="16" y="55" width="40" height="24" rx="8" fill="#0d1a0e" stroke="#2a2a2a" stroke-width="1.5"/>
+            <rect x="20" y="61" width="13" height="8" rx="2.5" fill="#f59e0b"/>
+            <rect x="35" y="63" width="16" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/>
+            <rect x="35" y="68" width="10" height="2.5" rx="1" fill="rgba(255,255,255,.15)"/>
+          </svg>
+        </div>
+        <h3 data-es="Reserva y paga al instante" data-en="Reserve and pay instantly">Reserva y paga al instante</h3>
+        <p data-es="Paga con tarjeta, OXXO, SPEI o Mercado Pago. Sin cargos ocultos — el precio que ves es el que pagas." data-en="Pay by card, OXXO, SPEI, or Mercado Pago. No hidden fees — the price you see is what you pay.">Paga con tarjeta, OXXO, SPEI o Mercado Pago. Sin cargos ocultos — el precio que ves es el que pagas.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step step-3 reveal d3">
+        <span class="step-n">03</span>
+        <div class="step-vis">
+          <svg viewBox="0 0 220 160" width="220" height="160" fill="none">
+            <!-- storefront -->
+            <rect x="20" y="62" width="180" height="90" rx="10" fill="rgba(255,255,255,.06)"/>
+            <!-- facade strip -->
+            <rect x="20" y="50" width="180" height="20" rx="5" fill="#3ecf6e" opacity=".55"/>
+            <text x="110" y="63" text-anchor="middle" font-size="9" fill="#0b4d27" font-weight="700" font-family="sans-serif" letter-spacing=".05em">PANADERÍA SAN ÁNGEL</text>
+            <!-- window left -->
+            <rect x="32" y="76" width="42" height="30" rx="6" fill="rgba(255,255,255,.12)"/>
+            <!-- inside window: loaves -->
+            <ellipse cx="44" cy="96" rx="7" ry="4" fill="#f59e0b" opacity=".6"/>
+            <path d="M38 92 Q44 88 50 92" fill="#fbbf24" opacity=".5"/>
+            <ellipse cx="58" cy="96" rx="6" ry="3.5" fill="#f59e0b" opacity=".5"/>
+            <!-- window right -->
+            <rect x="146" y="76" width="42" height="30" rx="6" fill="rgba(255,255,255,.12)"/>
+            <ellipse cx="160" cy="95" rx="6" ry="4" fill="#f59e0b" opacity=".55"/>
+            <ellipse cx="174" cy="96" rx="5" ry="3.5" fill="#f59e0b" opacity=".4"/>
+            <!-- door -->
+            <rect x="90" y="108" width="40" height="44" rx="6" fill="rgba(255,255,255,.1)"/>
+            <circle cx="125" cy="130" r="3" fill="rgba(255,255,255,.35)"/>
+            <!-- QR card floating above -->
+            <rect x="75" y="10" width="70" height="70" rx="11" fill="white" filter="drop-shadow(0 8px 20px rgba(0,0,0,.22))"/>
+            <!-- QR pattern — clean -->
+            <rect x="82" y="17" width="22" height="22" rx="3.5" fill="#0e1a10"/>
+            <rect x="85.5" y="20.5" width="15" height="15" rx="2" fill="white"/>
+            <rect x="116" y="17" width="22" height="22" rx="3.5" fill="#0e1a10"/>
+            <rect x="119.5" y="20.5" width="15" height="15" rx="2" fill="white"/>
+            <rect x="82" y="49" width="22" height="22" rx="3.5" fill="#0e1a10"/>
+            <rect x="85.5" y="52.5" width="15" height="15" rx="2" fill="white"/>
+            <!-- data cells -->
+            <rect x="106" y="19" width="6" height="6" fill="#0e1a10"/>
+            <rect x="106" y="27" width="6" height="6" fill="#0e1a10"/>
+            <rect x="116" y="41" width="6" height="6" fill="#0e1a10"/>
+            <rect x="124" y="51" width="6" height="6" fill="#0e1a10"/>
+            <rect x="106" y="41" width="6" height="6" fill="#0e1a10"/>
+            <rect x="116" y="59" width="6" height="6" fill="#0e1a10"/>
+            <rect x="106" y="56" width="6" height="6" fill="#3ecf6e"/>
+            <!-- scan line -->
+            <line x1="77" y1="45" x2="143" y2="45" stroke="#3ecf6e" stroke-width="1.5" opacity=".7" stroke-dasharray="4 3"/>
+            <!-- arrow -->
+            <path d="M110 82 L110 104" stroke="#3ecf6e" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="106,102 114,102 110,110" fill="#3ecf6e"/>
+          </svg>
+        </div>
+        <h3 data-es="Recoge y disfruta" data-en="Pick up and enjoy">Recoge y disfruta</h3>
+        <p data-es="Muestra tu código QR en el negocio, recoge tu pedido y listo. Rápido, sin filas, con la satisfacción de haber salvado algo valioso." data-en="Show your QR code at the business, collect your order, and you're done. Fast, no queues, with the satisfaction of having saved something good.">Muestra tu código QR en el negocio, recoge tu pedido y listo. Rápido, sin filas, con la satisfacción de haber salvado algo valioso.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACT ── -->
+<section class="impact" id="impact">
+  <div class="impact-ambient"></div>
+  <div class="impact-inner">
+    <div class="impact-top reveal">
+      <div class="sect-label" data-es="El problema que resolvemos" data-en="The problem we solve">El problema que resolvemos</div>
+      <h2 class="sect-title" style="color:white;max-width:640px"><span data-es="México tira 34% de su comida." data-en="Mexico wastes 34% of its food.">México tira 34% de su comida.</span> <em style="color:var(--mint);font-style:italic" data-es="Cambiemos eso." data-en="Let's change that.">Cambiemos eso.</em></h2>
+      <p class="sect-body" style="margin-top:0" data-es="Millones de toneladas de alimentos perfectamente buenos terminan en la basura mientras millones de mexicanos buscan opciones accesibles." data-en="Millions of tons of perfectly good food end up in the trash while millions of people are looking for affordable options.">Millones de toneladas de alimentos perfectamente buenos terminan en la basura mientras millones de mexicanos buscan opciones accesibles.</p>
+    </div>
+
+    <div class="stats">
+
+      <div class="stat reveal d1">
+        <div class="stat-vis">
+          <!-- Earth / globe -->
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+            <defs><radialGradient id="eg" cx="40%" cy="35%"><stop offset="0%" stop-color="#3ecf6e" stop-opacity=".25"/><stop offset="100%" stop-color="#0b4d27" stop-opacity=".1"/></radialGradient></defs>
+            <circle cx="32" cy="32" r="30" fill="url(#eg)" stroke="#3ecf6e" stroke-width="1" stroke-opacity=".3"/>
+            <!-- latitude lines -->
+            <ellipse cx="32" cy="32" rx="30" ry="12" fill="none" stroke="#3ecf6e" stroke-width=".8" stroke-opacity=".2"/>
+            <ellipse cx="32" cy="32" rx="12" ry="30" fill="none" stroke="#3ecf6e" stroke-width=".8" stroke-opacity=".2"/>
+            <!-- continents as abstract shapes -->
+            <path d="M16 22 Q22 16 28 22 Q30 28 25 31 Q18 29 16 22Z" fill="#3ecf6e" opacity=".42"/>
+            <path d="M35 26 Q41 20 47 26 Q49 34 43 36 Q36 34 35 26Z" fill="#3ecf6e" opacity=".35"/>
+            <path d="M22 38 Q32 34 38 42 Q36 50 28 48 Q20 46 22 38Z" fill="#3ecf6e" opacity=".3"/>
+          </svg>
+        </div>
+        <div class="stat-n">34%</div>
+        <div class="stat-txt" data-es="de los alimentos producidos en México se desperdicia antes de llegar a la mesa" data-en="of food produced in Mexico is wasted before it reaches the table">de los alimentos producidos en México se desperdicia antes de llegar a la mesa</div>
+      </div>
+
+      <div class="stat reveal d2">
+        <div class="stat-vis">
+          <!-- Peso / money -->
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+            <circle cx="32" cy="32" r="30" fill="rgba(62,207,110,.07)" stroke="#3ecf6e" stroke-width="1" stroke-opacity=".3"/>
+            <circle cx="32" cy="36" r="16" fill="rgba(62,207,110,.15)" stroke="#3ecf6e" stroke-width="1.5"/>
+            <path d="M24 20 Q32 12 40 20" fill="none" stroke="#3ecf6e" stroke-width="2" stroke-linecap="round"/>
+            <line x1="32" y1="26" x2="32" y2="28" stroke="#3ecf6e" stroke-width="2" stroke-linecap="round"/>
+            <line x1="32" y1="44" x2="32" y2="46" stroke="#3ecf6e" stroke-width="2" stroke-linecap="round"/>
+            <path d="M37 30 Q37 28 32 28 Q27 28 27 31 Q27 34 32 34 Q37 34 37 37 Q37 40 32 40 Q27 40 27 38" stroke="#3ecf6e" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="stat-n">$500M</div>
+        <div class="stat-txt" data-es="USD en pérdidas anuales para negocios de alimentos en México" data-en="USD in annual losses for food businesses in Mexico">USD en pérdidas anuales para negocios de alimentos en México</div>
+      </div>
+
+      <div class="stat reveal d3">
+        <div class="stat-vis">
+          <!-- CO2 cloud -->
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+            <circle cx="32" cy="32" r="30" fill="rgba(62,207,110,.07)" stroke="#3ecf6e" stroke-width="1" stroke-opacity=".3"/>
+            <circle cx="24" cy="30" r="9" fill="rgba(62,207,110,.2)" stroke="#3ecf6e" stroke-width="1.2"/>
+            <circle cx="36" cy="28" r="11" fill="rgba(62,207,110,.2)" stroke="#3ecf6e" stroke-width="1.2"/>
+            <circle cx="44" cy="32" r="8" fill="rgba(62,207,110,.2)" stroke="#3ecf6e" stroke-width="1.2"/>
+            <rect x="20" y="30" width="30" height="12" fill="rgba(62,207,110,.15)"/>
+            <text x="32" y="37" text-anchor="middle" font-size="8.5" fill="#3ecf6e" font-family="sans-serif" font-weight="700" letter-spacing=".03em">CO₂</text>
+            <line x1="24" y1="44" x2="24" y2="54" stroke="#3ecf6e" stroke-width="1.5" stroke-dasharray="3 2" opacity=".5"/>
+            <line x1="32" y1="44" x2="32" y2="54" stroke="#3ecf6e" stroke-width="1.5" stroke-dasharray="3 2" opacity=".4"/>
+            <line x1="40" y1="44" x2="40" y2="54" stroke="#3ecf6e" stroke-width="1.5" stroke-dasharray="3 2" opacity=".32"/>
+          </svg>
+        </div>
+        <div class="stat-n">8%</div>
+        <div class="stat-txt" data-es="de las emisiones globales de GEI provienen del desperdicio alimentario" data-en="of global greenhouse gas emissions come from food waste">de las emisiones globales de GEI provienen del desperdicio alimentario</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── WAITLIST ── -->
+<section class="waitlist" id="waitlist">
+  <div class="sect-label reveal" data-es="Lista de espera" data-en="Waitlist">Lista de espera</div>
+  <h2 class="sect-title reveal" style="max-width:600px" data-es="Sé el primero en saber cuándo llegamos" data-en="Be the first to know when we launch">Sé el primero en saber cuándo llegamos</h2>
+  <p class="sect-body reveal" style="margin:0 auto 52px" data-es="Déjanos tu correo y te avisamos en cuanto SAVE aterrice en tu ciudad. Sin spam, solo buenas noticias." data-en="Leave your email and we'll let you know as soon as SAVE lands in your city. No spam, just good news.">Déjanos tu correo y te avisamos en cuanto SAVE aterrice en tu ciudad. Sin spam, solo buenas noticias.</p>
+  <div class="wform reveal">
+    <input type="email" class="wemail" id="wemail" placeholder="tu@correo.com" data-placeholder-es="tu@correo.com" data-placeholder-en="your@email.com"/>
+    <button class="wsubmit" id="wbtn" onclick="doWait()" data-es="Notifícame →" data-en="Notify me →">Notifícame →</button>
+  </div>
+  <p class="wnote reveal" data-es="🔒 Tu información está segura. Sin spam, cancelable cuando quieras." data-en="🔒 Your info is safe. No spam, unsubscribe anytime.">🔒 Tu información está segura. Sin spam, cancelable cuando quieras.</p>
+</section>
+
+<!-- ── DOWNLOAD ── -->
+<section class="download" id="download">
+  <div class="download-inner">
+    <div class="reveal"><div class="sect-label" data-es="Descarga la app" data-en="Download the app">Descarga la app</div></div>
+    <h2 class="sect-title reveal" data-es="Para iPhone y Android" data-en="For iPhone and Android">Para iPhone y Android</h2>
+    <p class="sect-body reveal" style="margin:0 auto 50px" data-es="SAVE está a punto de llegar. Descárgala en tu tienda favorita y sé el primero en rescatar comida en tu ciudad." data-en="SAVE is about to launch. Download it from your favorite store and be the first to rescue food in your city.">SAVE está a punto de llegar. Descárgala en tu tienda favorita y sé el primero en rescatar comida en tu ciudad.</p>
+    <div class="dl-pair reveal">
+      <a href="https://apps.apple.com" target="_blank" rel="noopener" class="dl-btn">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.2 1.28-2.18 3.81.03 3.02 2.65 4.03 2.68 4.04l-.05.17zm-3.23-17.2c.73-.89 1.94-1.56 2.94-1.6.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.01z"/></svg>
+        <div class="dl-txt"><small data-es="Descarga en" data-en="Download on">Descarga en</small><strong>App Store</strong><span class="coming-tag" data-es="Próximamente" data-en="Coming soon">Próximamente</span></div>
+      </a>
+      <a href="https://play.google.com" target="_blank" rel="noopener" class="dl-btn">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76c.32.18.68.23 1.05.14l12.76-7.37-2.82-2.82-10.99 10zM.5 1.27C.19 1.62 0 2.14 0 2.82v18.36c0 .68.19 1.2.5 1.55l.08.08 10.28-10.28v-.24L.58 1.19l-.08.08zM19.44 10.27l-2.89-1.67-3.16 3.16 3.16 3.16 2.9-1.68c.83-.48.83-1.25-.01-1.97zM4.23.1L16.99 7.47l-2.82 2.82-10-10.02L4.23.1z"/></svg>
+        <div class="dl-txt"><small data-es="Disponible en" data-en="Get it on">Disponible en</small><strong>Google Play</strong><span class="coming-tag" data-es="Próximamente" data-en="Coming soon">Próximamente</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <div class="f-brand-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="36" height="36">
+          <defs><linearGradient id="fg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1d8a52"/><stop offset="100%" stop-color="#0b4d27"/></linearGradient><linearGradient id="fg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3ecf6e"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs>
+          <circle cx="200" cy="200" r="190" fill="url(#fg1)"/>
+          <path d="M148 148C148 120,168 108,200 108C238 108,258 124,258 152C258 172,246 186,222 194L180 206C152 214,140 230,140 252C140 280,162 294,200 294C238 294,260 278,260 254" fill="none" stroke="white" stroke-width="38" stroke-linecap="round"/>
+          <g transform="translate(200,94)"><path d="M0 0C-22-28,-8-52,0-58C8-52,22-28,0 0Z" fill="url(#fg2)" transform="rotate(-15)"/><line x1="0" y1="0" x2="0" y2="10" stroke="#3ecf6e" stroke-width="3" stroke-linecap="round"/></g>
+        </svg>
+        <span class="f-brand-name">SAVE</span>
+      </div>
+      <p data-es="Rescatamos comida. Ahorramos dinero. Cuidamos el planeta.<br>Ciudad de México, México." data-en="We rescue food. We save money. We care for the planet.<br>Mexico City, Mexico.">Rescatamos comida. Ahorramos dinero. Cuidamos el planeta.<br>Ciudad de México, México.</p>
+    </div>
+    <div class="f-col">
+      <h5 data-es="App" data-en="App">App</h5>
+      <ul>
+        <li><a href="#how" data-es="Cómo funciona" data-en="How it works">Cómo funciona</a></li>
+        <li><a href="#impact" data-es="Impacto" data-en="Impact">Impacto</a></li>
+        <li><a href="#download" data-es="Descargar" data-en="Download">Descargar</a></li>
+        <li><a href="#waitlist" data-es="Lista de espera" data-en="Waitlist">Lista de espera</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5 data-es="Negocios" data-en="Business">Negocios</h5>
+      <ul>
+        <li><a href="#" data-es="Registra tu negocio" data-en="Register your business">Registra tu negocio</a></li>
+        <li><a href="#" data-es="Planes para socios" data-en="Partner plans">Planes para socios</a></li>
+        <li><a href="#" data-es="Casos de éxito" data-en="Success stories">Casos de éxito</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5 data-es="Empresa" data-en="Company">Empresa</h5>
+      <ul>
+        <li><a href="#" data-es="Nosotros" data-en="About us">Nosotros</a></li>
+        <li><a href="#" data-es="Blog" data-en="Blog">Blog</a></li>
+        <li><a href="#" data-es="Contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span data-es="© 2026 SAVE. Todos los derechos reservados." data-en="© 2026 SAVE. All rights reserved.">© 2026 SAVE. Todos los derechos reservados.</span>
+    <div style="display:flex;gap:24px">
+      <a href="#" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+      <a href="#" data-es="Términos" data-en="Terms">Términos</a>
+      <a href="#" data-es="Cookies" data-en="Cookies">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── SCROLL REVEAL ──
+const io = new IntersectionObserver(
+  entries => entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),
+  { threshold: 0.1 }
+);
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ── WAITLIST ──
+function doWait(){
+  const el = document.getElementById('wemail');
+  const btn = document.getElementById('wbtn');
+  if(!el.value || !el.value.includes('@')){
+    el.style.borderColor = '#ef4444';
+    el.focus();
+    setTimeout(() => el.style.borderColor = '', 1500);
+    return;
+  }
+  const lang = document.documentElement.lang;
+  btn.textContent = lang === 'en' ? 'Done! 🎉' : '¡Listo! 🎉';
+  btn.style.background = '#0b4d27';
+  el.value = '';
+  el.disabled = true;
+  btn.disabled = true;
+}
+
+// ── LANGUAGE TOGGLE ──
+function setLang(lang) {
+  // Update html lang attribute
+  document.documentElement.lang = lang;
+
+  // Toggle active pill styles
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+  // Update all elements with data-es / data-en attributes
+  document.querySelectorAll('[data-es][data-en]').forEach(el => {
+    const text = lang === 'en' ? el.dataset.en : el.dataset.es;
+    // For elements that contain child elements (like h2 with em), only update text if no child elements
+    if (el.children.length === 0) {
+      el.innerHTML = text;
+    } else {
+      // For elements with child elements, update their text nodes only
+      el.childNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+          // leave structural children alone — handled individually
+        }
+      });
+    }
+  });
+
+  // Handle elements that ARE leaf nodes (no children)
+  document.querySelectorAll('[data-es][data-en]').forEach(el => {
+    if (el.children.length === 0) {
+      el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.es;
+    }
+  });
+
+  // Special case: title tag
+  document.title = lang === 'en'
+    ? 'SAVE — Food that deserves a second chance'
+    : 'SAVE — Comida que merece una segunda oportunidad';
+
+  // Placeholder on email input
+  const emailInput = document.getElementById('wemail');
+  if (emailInput) {
+    emailInput.placeholder = lang === 'en'
+      ? emailInput.dataset.placeholderEn || 'your@email.com'
+      : emailInput.dataset.placeholderEs || 'tu@correo.com';
+  }
+
+  // Persist choice
+  localStorage.setItem('save-lang', lang);
+}
+
+// ── NAV SHADOW ON SCROLL ──
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow = window.scrollY > 20
+    ? '0 4px 32px rgba(11,77,39,.1)' : 'none';
+}, { passive: true });
+
+// ── RESTORE SAVED LANG ──
+(function(){
+  const saved = localStorage.getItem('save-lang');
+  if (saved && saved !== 'es') setLang(saved);
+})();
+</script>
+</body>
+</html>
